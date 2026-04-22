@@ -1,5 +1,6 @@
 import React from 'react';
-import ProductCard from '../components/ProductCard';
+import { useDispatch, useSelector } from 'react-redux';
+import { addItem } from '../redux/CartSlice';
 
 const plantsData = [
   {
@@ -68,7 +69,19 @@ const plantsData = [
 ];
 
 function ProductList() {
+  const dispatch = useDispatch();
+  const cartItems = useSelector((state) => state.cart.items);
   const categories = [...new Set(plantsData.map((plant) => plant.category))];
+
+  const isItemInCart = (productId) => {
+    return cartItems.some((item) => item.id === productId);
+  };
+
+  const handleAddToCart = (plant) => {
+    if (!isItemInCart(plant.id)) {
+      dispatch(addItem(plant));
+    }
+  };
 
   return (
     <div className="product-list-page">
@@ -89,7 +102,23 @@ function ProductList() {
             {plantsData
               .filter((plant) => plant.category === category)
               .map((plant) => (
-                <ProductCard key={plant.id} product={plant} />
+                <div key={plant.id} className="product-card">
+                  <div className="product-image-container">
+                    <img src={plant.image} alt={plant.name} className="product-image" />
+                    <span className="product-category-tag">{plant.category}</span>
+                  </div>
+                  <div className="product-info">
+                    <h3 className="product-name">{plant.name}</h3>
+                    <p className="product-price">${plant.price.toFixed(2)}</p>
+                    <button
+                      className={`add-to-cart-btn ${isItemInCart(plant.id) ? 'added' : ''}`}
+                      onClick={() => handleAddToCart(plant)}
+                      disabled={isItemInCart(plant.id)}
+                    >
+                      {isItemInCart(plant.id) ? '✓ Added to Cart' : '🛒 Add to Cart'}
+                    </button>
+                  </div>
+                </div>
               ))}
           </div>
         </div>

@@ -2,7 +2,7 @@ import React from 'react';
 
 function AboutUs() {
   return (
-    <div className="about-page">
+    <div className="about-us-container">
       <div className="about-hero">
         <h1>About Paradise Nursery</h1>
         <p className="about-tagline">Growing happiness, one plant at a time 🌿</p>

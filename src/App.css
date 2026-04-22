@@ -151,6 +151,13 @@ img {
 }
 
 /* ===== HOME PAGE (Landing Page with Background Image) ===== */
+.background-image {
+  background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
 .home-page {
   position: relative;
   min-height: calc(100vh - 70px);

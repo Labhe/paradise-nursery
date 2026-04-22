@@ -1,70 +1,143 @@
-# Getting Started with Create React App
+# 🌿 Paradise Nursery Shopping Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, fully functional React.js e-commerce application for browsing and purchasing houseplants. Built with React, Redux Toolkit, and React Router.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-blue)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-1.9-purple)
+![React Router](https://img.shields.io/badge/React_Router-6-red)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 📋 Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 🏠 Home Page
+- Beautiful full-screen landing page with background image
+- App name and description
+- "Get Started" button navigating to the product listing
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### ℹ️ About Us Page
+- Company story, mission, and product descriptions
+- Why choose Paradise Nursery section
 
-### `npm test`
+### 🌱 Product Listing Page
+- 9 houseplants displayed across 3 categories (Indoor, Outdoor, Succulent)
+- Each product shows thumbnail, name, price, and "Add to Cart" button
+- Button disables and changes to "✓ Added to Cart" after adding
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 🛒 Shopping Cart
+- Full cart management with Redux Toolkit
+- Increase/decrease quantity controls
+- Individual item subtotals and cart total
+- Remove items from cart
+- "Continue Shopping" and "Checkout" buttons
+- Empty cart state with friendly message
 
-### `npm run build`
+### 📍 Navigation
+- Sticky navbar with active page highlighting
+- Dynamic cart badge showing total item count
+- Links to Home, About, Plants, and Cart pages
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠️ Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Technology | Purpose |
+|---|---|
+| React 18 | UI framework (functional components) |
+| React Router DOM | Client-side routing |
+| Redux Toolkit | Global state management (cart) |
+| CSS | Custom styling (no UI library) |
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📁 Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── components/
+│   ├── Navbar.jsx          # Navigation bar with cart badge
+│   └── ProductCard.jsx     # Individual product display card
+├── pages/
+│   ├── Home.jsx            # Landing page
+│   ├── AboutUs.jsx         # About the company
+│   ├── ProductList.jsx     # Product listing with categories
+│   └── Cart.jsx            # Shopping cart page
+├── redux/
+│   ├── store.js            # Redux store configuration
+│   └── cartSlice.js        # Cart slice (add, remove, qty)
+├── App.js                  # Main app with routing
+├── App.css                 # All styles
+└── index.js                # Entry point with Redux Provider
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🚀 How to Run
 
-## Learn More
+### Prerequisites
+- Node.js (v14 or higher)
+- npm (v6 or higher)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Installation
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd paradise-nursery
 
-### Code Splitting
+# Install dependencies
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# Start the development server
+npm start
+```
 
-### Analyzing the Bundle Size
+The app will open at [http://localhost:3000](http://localhost:3000).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Build for Production
 
-### Making a Progressive Web App
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 📦 Dependencies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```json
+{
+  "react": "^18.x",
+  "react-dom": "^18.x",
+  "react-router-dom": "^6.x",
+  "@reduxjs/toolkit": "^1.x",
+  "react-redux": "^8.x"
+}
+```
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🗺️ Routes
 
-### `npm run build` fails to minify
+| Path | Page | Description |
+|---|---|---|
+| `/` | Home | Landing page with hero section |
+| `/about` | About Us | Company information |
+| `/plants` | Product List | Browse plants by category |
+| `/cart` | Cart | View and manage shopping cart |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## ✅ Redux Actions
+
+| Action | Description |
+|---|---|
+| `addItem` | Adds item to cart (prevents duplicates) |
+| `removeItem` | Removes item from cart |
+| `increaseQuantity` | Increases item quantity by 1 |
+| `decreaseQuantity` | Decreases quantity (removes if 1) |
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
